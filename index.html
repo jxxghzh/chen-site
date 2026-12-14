@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-sp-mode="scroll">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你好，我是 Chen · chen.tw.cn</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.0/chinese-simplified-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.3.0/700.css">
+<style>
+:root {
+  --accent: #c05f3c;
+  --accent2: #9a4a2e;
+  --bg: #ffffff;
+  --panel: #faf6f1;
+  --text: rgba(0,0,0,0.95);
+  --muted: rgba(0,0,0,0.56);
+  --border: rgba(0,0,0,0.10);
+  --shadow: 0 4px 18px rgba(80,52,32,0.06), 0 2px 8px rgba(80,52,32,0.04);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  line-height: 1.75; -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 320px;
+  background: linear-gradient(160deg, rgba(192,95,60,0.07), transparent 60%);
+  pointer-events: none;
+}
+.hero {
+  position: relative; max-width: 1120px; margin: 0 auto; padding: 72px 24px 40px;
+  display: grid; grid-template-columns: minmax(0,1.55fr) minmax(240px,0.85fr);
+  gap: 48px; align-items: center;
+}
+.eyebrow { font-size: 12px; letter-spacing: 0.18em; color: var(--accent); margin: 0 0 16px; }
+.hero h1 {
+  font-family: "Playfair Display", "Noto Serif SC", serif;
+  font-size: clamp(36px, 6vw, 64px); line-height: 1.12; letter-spacing: -0.03em;
+  margin: 0 0 20px; color: var(--text);
+}
+.hero-summary { max-width: 620px; margin: 0; font-size: clamp(15px, 2.1vw, 18px); color: var(--muted); }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 32px;
+  padding: 12px 24px; min-height: 44px; background: var(--accent); color: #ffffff;
+  text-decoration: none; border-radius: 8px; font-weight: 500;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.hero-cta:hover { background: var(--accent2); transform: translateY(-2px); }
+.hero-cta:active { transform: scale(0.97); }
+.status-card {
+  position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px; box-shadow: var(--shadow);
+}
+.status-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(270deg, var(--accent), rgba(192,95,60,0));
+}
+.status-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
+.status-domain {
+  font-family: "Playfair Display", serif; font-size: clamp(22px, 3vw, 30px);
+  color: var(--accent2); margin: 8px 0 24px; word-break: break-all;
+}
+.status-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.status-row span:last-child { color: var(--muted); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px 80px; }
+.block-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
+  padding: 32px; margin: 24px 0; box-shadow: var(--shadow);
+}
+.block-card:nth-of-type(even) { background: var(--panel); }
+.block-card h2 {
+  font-family: "Playfair Display", "Noto Serif SC", serif;
+  font-size: clamp(26px, 3vw, 34px); line-height: 1.25; letter-spacing: -0.02em;
+  margin: 0 0 24px; padding-left: 16px; border-left: 3px solid var(--accent);
+}
+.block-card h3 { font-size: 18px; color: var(--accent2); margin: 24px 0 8px; }
+.block-card p { margin: 0 0 16px; }
+.block-card ul, .block-card ol { padding-left: 24px; }
+.block-card li { margin: 8px 0; }
+a { color: var(--accent2); }
+code { background: var(--panel); padding: 2px 6px; border-radius: 6px; font-family: SFMono-Regular, Consolas, monospace; font-size: 0.92em; }
+blockquote {
+  margin: 0; padding: 24px; border-left: 3px solid var(--accent);
+  background: var(--panel); border-radius: 0 12px 12px 0; color: var(--muted);
+  font-family: "Noto Serif SC", serif;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { color: var(--accent2); font-weight: 600; }
+figure { margin: 16px 0; }
+figure img { width: 100%; border-radius: 12px; }
+figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 8px; }
+img { max-width: 100%; height: auto; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+footer { text-align: center; color: var(--muted); font-size: 12px; padding: 40px 0 0; }
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; padding: 48px 20px 24px; gap: 32px; }
+  .wrap { padding: 0 16px 64px; }
+  .block-card { padding: 24px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <p class="eyebrow">个人站点 · chen.tw.cn</p>
+    <h1>你好，我是 Chen</h1>
+    <p class="hero-summary">这里记录我做过的事、写下的文字，以及一些还在进行的尝试。网站正在从域名走向真正的页面。</p>
+    <a class="hero-cta" href="#about">先认识一下</a>
+  </div>
+  <aside class="status-card">
+    <p class="status-label">SITE STATUS</p>
+    <p class="status-domain">chen.tw.cn</p>
+    <div class="status-row"><span>域名</span><span>已注册</span></div>
+    <div class="status-row"><span>页面</span><span>已上线</span></div>
+    <div class="status-row"><span>备案</span><span>准备中</span></div>
+  </aside>
+</header>
+<main class="wrap">
+<!-- 上线前请把下面的“待替换”内容换成自己的 -->
+<section id="about" class="reveal block-card">
+<h2>关于我</h2>
+<p>我是一个喜欢把想法做成东西的人。平时关注产品设计、前端实现和写作，习惯从真实问题出发，先做出一个能用的版本，再慢慢打磨细节。</p>
+<p>现在我在做三件事：整理自己的作品、持续写一点笔记、把这个网站从域名变成真正能打开的页面。</p>
+</section>
+<section class="reveal block-card">
+<h2>正在做</h2>
+<h3>个人网站上线</h3>
+<p>从注册域名开始，完成域名实名、备案、服务器配置和页面部署。这里会记录每一步的实际过程，方便以后回看。</p>
+<h3>作品整理</h3>
+<p>把过去零散的项目收拢到一处：做了什么、解决了什么问题、最后的结果如何。每篇只写清楚一件事。</p>
+<h3>写作与笔记</h3>
+<p>不定期写一些短笔记，偏实践记录，少谈概念。写完先放在这里，之后再分类整理。</p>
+</section>
+<section class="reveal block-card">
+<h2>项目</h2>
+<h3>chen.tw.cn</h3>
+<p>个人站点本身。目标是一个简单、快速、好读的页面：首屏说清楚我是谁，往下是作品和文字。</p>
+<h3>待替换的项目一</h3>
+<p>一句话说明这个项目解决什么问题。可以写清楚使用的技术、耗时和最终结果。</p>
+<h3>待替换的项目二</h3>
+<p>一句话说明这个项目解决什么问题。用数字或结果说话，不用空泛形容词。</p>
+</section>
+<section class="reveal block-card">
+<h2>时间线</h2>
+<p><strong>2026 年 12 月</strong> — 注册 chen.tw.cn，开始准备建站所需的实名、备案与云资源。</p>
+<p><strong>接下来</strong> — 完成网页制作，部署上线，再把公安联网备案补齐。</p>
+</section>
+<section class="reveal block-card">
+<h2>联系</h2>
+<p>如果你对这个站点或我的项目有想法，欢迎留言。邮箱位置先留空，等你的邮箱能正常收信后再填。</p>
+<ul><li>邮箱：（待填写）</li><li>网站：chen.tw.cn</li></ul>
+</section>
+<section class="reveal block-card">
+<p>© 2026 Chen · chen.tw.cn</p>
+</section>
+<footer>chen.tw.cn · 静静建设中</footer>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
